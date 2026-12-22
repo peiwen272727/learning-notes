@@ -2,7 +2,7 @@
 
 从一个问题出发，沿着案例、原理和证据往下读。各篇结尾可切换章节，或回到这里。
 
-[按时间查看更新](UPDATES.md)
+[在线阅读与搜索](https://peiwen272727.github.io/learning-notes/) · [按时间查看更新](UPDATES.md)
 
 <!-- toc:begin -->
 
