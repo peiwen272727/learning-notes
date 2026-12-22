@@ -22,7 +22,7 @@ jobs:
           node-version: 24
       - run: npm ci --prefix site --ignore-scripts --no-audit --no-fund
       - run: node site/build.cjs
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: _site
   deploy:
@@ -37,4 +37,4 @@ jobs:
     steps:
       - name: Deploy
         id: publish
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
