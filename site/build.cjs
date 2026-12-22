@@ -54,10 +54,18 @@ for (const n of [...notes,log]){
   })
   n.html=html.replace(/<table>/g,'<div class="table"><table>').replace(/<\/table>/g,'</table></div>')
   n.minutes=Math.max(1,Math.ceil((plain(html).match(/[\p{Script=Han}]|[a-zA-Z0-9]+/gu)||[]).length/320))
-  html.split(/(?=<h[2-4] id=")/).forEach((chunk,i)=>{
-    const item=n.toc[i-1]
+  // The update log can start directly with a heading (no introductory paragraph).
+  const byId = new Map(n.toc.map(entry=>[entry.id,entry]))
+  const chunks = html.split(/(?=<h[2-4] id=")/)
+  if (/^<h[2-4] id="/.test(html)) chunks.unshift('')
+  chunks.forEach(chunk=>{
+    const item=byId.get(chunk.match(/^<h[2-4] id="([^"]+)"/)?.[1])
     search.push({title:n.title,group:n.group,section:item?.label||'',url:n.url+(item?'#'+item.id:''),text:plain(chunk.replace(/^<h[2-4].*?<\/h[2-4]>/,''))})
   })
+  for (const {id,label} of n.toc){
+    if(!search.some(hit=>hit.url===n.url+'#'+id && hit.section===label))
+      throw Error('Missing section in search: '+n.src+' / '+label)
+  }
 }
 fs.mkdirSync('_site',{recursive:true})
 const write=(file,txt)=>fs.writeFileSync('_site/'+file,txt+'\n')
